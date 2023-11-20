@@ -170,7 +170,7 @@ public class ProductsModel
     }
 ```
 
-Consultas para los metodos
+Consultas para los métodos Docentes
 
 ```sql 
 INSERT INTO Docente (Nombre, Edad, Celular, Correo, Direccion, Cedula)
@@ -179,4 +179,42 @@ INSERT INTO Docente (Nombre, Edad, Celular, Correo, Direccion, Cedula)
 UPDATE Docente
                         SET Nombre = @Nombre, Edad = @Edad, Celular = @Celular, Correo = @Correo, Direccion = @Direccion, Cedula = @Cedula
                         WHERE DocenteID = @DocenteID;
+```
+Consultas para los métodos Asignatura
+
+```sql
+
+INSERT INTO Asignatura (AsignaturaNombre, Nivel, Grado)
+            VALUES (@AsignaturaNombre, @Nivel, @Grado);
+
+UPDATE Asignatura
+                SET AsignaturaNombre = @AsignaturaNombre, Nivel = @Nivel, Grado = @Grado
+                WHERE AsignaturaID = @AsignaturaID;
+```
+Consultas para los métodos Aula
+
+```sql 
+
+INSERT INTO Aula (Hora_ClaseInicio, Hora_ClaseFin, Numero_de_Aula, Estado)
+    VALUES (@Hora_ClaseInicio, @Hora_ClaseFin, @Numero_de_Aula, @Estado);
+
+UPDATE Aula
+    SET
+        Hora_ClaseInicio = @Hora_ClaseInicio,
+        Hora_ClaseFin = @Hora_ClaseFin,
+        Estado = @Estado
+    WHERE AulaID = @AulaID;
+
+```
+Consultas para los métodos Matricula 
+
+```sql
+INSERT INTO Matricula (EstudianteID, HorarioID, FechaMatricula)
+    VALUES (@EstudianteID, @HorarioID, @FechaMatricula);
+```
+
+Consultas para los métodos Nota 
+```sql 
+INSERT INTO Nota (MatriculaID, Calificacion)
+    VALUES (@MatriculaID, @Calificacion);
 ```
