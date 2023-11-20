@@ -119,3 +119,47 @@ public class AsignaturaConexion : Conexion, IAsignaturaServices
     }
 }
 ```
+
+***Matricula***
+
+```csharp
+public class MatriculaConexion : Conexion, IMatriculaServices
+{
+	private string selectAll;
+    private string insert;
+    private string update;
+	
+	public AsignaturaConexion()
+	{
+		selectAll = "SELECT * FROM Matricula"
+		insert = "INSERT INTO Matricula (EstudianteID, HorarioID, FechaMatricula) VALUES (@EstudianteID, @HorarioID, @FechaMatricula);"
+	}
+	
+	public int Add(Matricula entity)
+	{
+		parameters = new List<SqlParameter>();
+        parameters.Add(new SqlParameter("@HorarioID", entity.HorarioID));
+        parameters.Add(new SqlParameter("@FechaMatricula", entity.FechaMatricula));
+
+        return ExecuteNonQuery(insert);
+	}
+	
+	public IEnumerable<Matricula> GetAll()
+    {
+		var tableResult = ExecuteReader(selectAll);
+        var listMatricula = new List<Matricula>();
+		foreach (DataRow item in tableResult.Rows)
+        {
+			listMatricula.Add(new Matricula
+			{
+				MatriculaID = Convert.ToInt32(item[0]),
+				HorarioID = item[1].ToString(),
+				FechaMatricula = Convert.ToInt32(item [2])
+				
+			});
+		}
+		
+		return listMatricula;
+	}
+}
+```
