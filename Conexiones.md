@@ -163,3 +163,38 @@ public class MatriculaConexion : Conexion, IMatriculaServices
 	}
 }
 ```
+***Models***
+
+```csharp 
+
+public class EstudianteModels
+    {
+        private int EstudianteID;
+        private string Nombre;
+        private int Edad;
+        private string Direccion;
+        private string Celular;
+        private string Correo;
+        private string Cedula;
+
+        private EstudianteConexion estudianteConexion;
+
+        private List<EstudianteModels> listEstudiantes;
+
+        public Estado State {  private get; set; }
+
+        public int EstudianteID { get => estudianteId; set => estudianteId = value;}
+        public string Nombre { get => nombre; set => nombre = value;}
+        public int Edad { get => suppliersId; set => suppliersId = value;}
+        public string Direccion {  get => categoryId; set => categoryId = value;}
+        public string Celular { get => miligram; set => miligram = value;}
+        public string Correo { get => uniteprice; set => uniteprice = value;}
+        public string Cedula { get => supplierPrice; set => supplierPrice = value;}
+       
+
+        public EstudianteModels()
+        {
+            estudianteConexion = new EstudianteConexion();
+        }
+}
+```
