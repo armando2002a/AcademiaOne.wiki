@@ -1,66 +1,4 @@
- Codigo para todas las tablas
-
- public class ColaboradorConexion : Conexion, IColaboradorServices
- {
-
-     private string selectAll;
-     private string insert;
-     private string update;
-
-     public ColaboradorConexion()
-     {
-         selectAll = "SELECT * FROM Colaborador";
-         insert = "INSERT INTO Colaborador (Nombre, Edad, Correo, Cedula) VALUES (@Nombre, @Edad, @Correo, @Cedula);";
-         update = "UPDATE Colaborador SET Nombre = @Nombre, Edad = @Edad, Correo = @Correo, Cedula = @Cedula WHERE ColaboradorID = @ColaboradorID;";
-     }
-
-     public int Add(Colaborador entity)
-     {
-         parameters = new List<SqlParameter>();
-         parameters.Add(new SqlParameter("@Nombre", entity.Nombre));
-         parameters.Add(new SqlParameter("@Edad", entity.Edad));
-         parameters.Add(new SqlParameter("@Correo", entity.Correo));
-         parameters.Add(new SqlParameter("@Cedula", entity.Cedula));
-
-         return ExecuteNonQuery(update);
-     }
-
-     public IEnumerable<Colaborador> GetAll()
-     {
-         var tableResult = ExecuteReader(selectAll);
-         var listColaborador = new List<Colaborador>();
-         foreach (DataRow item in tableResult.Rows)
-         {
-             listColaborador.Add(new Colaborador
-             {
-                 ColaboradorID = Convert.ToInt32(item[0]),
-                 Nombre = item[1].ToString(),
-                 Edad = Convert.ToInt32(item[2]),
-                 Correo = item[5].ToString(),
-                 Cedula = item[6].ToString()
-
-             });
-         }
-
-         return listColaborador;
-     }
-
-     public int Update(Colaborador entity)
-     {
-         parameters = new List<SqlParameter>();
-         parameters.Add(new SqlParameter("@ColaboradorID", entity.ColaboradorID));
-         parameters.Add(new SqlParameter("@Nombre", entity.Nombre));
-         parameters.Add(new SqlParameter("@Edad", entity.Edad));
-         parameters.Add(new SqlParameter("@Correo", entity.Correo));
-         parameters.Add(new SqlParameter("@Cedula", entity.Cedula));
-
-         return ExecuteNonQuery(update);
-     }
- }
-
----------------------------------------------------------------------------------------------------------
-
-public class ProductsModel
+`public class ProductsModel
     {
         private int productId;
         private string productName;
@@ -165,4 +103,4 @@ public class ProductsModel
             }
             return listProducts;
         }
-    }
+    }`
