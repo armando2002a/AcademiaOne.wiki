@@ -1,0 +1,66 @@
+//Docentes
+
+```csharp 
+public class DocenteConexion : Conexion, IDocenteServices
+{
+	private string selectAll;
+    private string insert;
+    private string update;
+	
+	public DocenteConexion()
+	{
+		selectAll = "SELECT * FROM Docente"
+		insert = "INSERT INTO Docente (Nombre, Edad, Celular, Correo, Direccion, Cedula) VALUES (@Nombre, @Edad, @Celular, @Correo, @Direccion, @Cedula);"
+		update = "UPDATE Docente SET Nombre = @Nombre, Edad = @Edad, Celular = @Celular, Correo = @Correo, Direccion = @Direccion, Cedula = @Cedula WHERE DocenteID = @DocenteID;"
+	}
+	
+	public int Add(Docente entity)
+	{
+		parameters = new List<SqlParameter>();
+        parameters.Add(new SqlParameter("@Nombre", entity.Nombre));
+        parameters.Add(new SqlParameter("@Edad", entity.Edad));
+		parameters.Add(new SqlParameter("@Celular", entity.Celular));
+        parameters.Add(new SqlParameter("@Correo", entity.Correo));
+		parameters.Add(new SqlParameter("@Direccion", entity.Direccion));
+        parameters.Add(new SqlParameter("@Cedula", entity.Cedula));
+
+        return ExecuteNonQuery(insert);
+	}
+	
+	public IEnumerable<Docente> GetAll()
+    {
+		var tableResult = ExecuteReader(selectAll);
+        var listDocente = new List<Docente>();
+		foreach (DataRow item in tableResult.Rows)
+        {
+			listDocente.Add(new Colaborador
+			{
+				DocenteID = Convert.ToInt32(item[0]),
+				Nombre = item[1].ToString(),
+				Edad = Convert.ToInt32(item [2]),
+				Celular = item[3].ToString(),
+				Correo = item[4].ToString(),
+				Direccion = item[5].ToString(),
+				Cedula = item[6].ToString()
+			});
+		}
+		
+		return listDocente;
+	}
+	
+	public int Update(Docente entity)
+    {
+        parameters = new List<SqlParameter>();
+        parameters.Add(new SqlParameter("@DocenteID", entity.DocenteID));
+        parameters.Add(new SqlParameter("@Nombre", entity.Nombre));
+        parameters.Add(new SqlParameter("@Edad", entity.Edad));
+		parameters.Add(new SqlParameter("@Celular", entity.Celular));
+        parameters.Add(new SqlParameter("@Correo", entity.Correo));
+		parameters.Add(new SqlParameter("@Direccion", entity.Direccion));
+        parameters.Add(new SqlParameter("@Cedula", entity.Cedula));
+
+        return ExecuteNonQuery(update);
+    }
+	
+}
+```
