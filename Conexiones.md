@@ -64,3 +64,58 @@ public class DocenteConexion : Conexion, IDocenteServices
 	
 }
 ```
+*Asignatura*
+```csharp
+public class AsignaturaConexion : Conexion, IAsignaturaServices
+{
+	private string selectAll;
+    private string insert;
+    private string update;
+	
+	public AsignaturaConexion()
+	{
+		selectAll = "SELECT * FROM Asignatura"
+		insert = "INSERT INTO Asignatura (AsignaturaNombre, Nivel, Grado) VALUES (@AsignaturaNombre, @Nivel, @Grado);"
+		update = "UPDATE Asignatura SET AsignaturaNombre = @AsignaturaNombre, Nivel = @Nivel, Grado = @Grado WHERE AsignaturaID = @AsignaturaID;"
+	}
+	
+	public int Add(Asignatura entity)
+	{
+		parameters = new List<SqlParameter>();
+        parameters.Add(new SqlParameter("@AsignaturaNombre", entity.Nombre));
+        parameters.Add(new SqlParameter("@Nivel", entity.Nivel));
+		parameters.Add(new SqlParameter("@Grado", entity.Grado));
+
+        return ExecuteNonQuery(insert);
+	}
+	
+	public IEnumerable<Asignatura> GetAll()
+    {
+		var tableResult = ExecuteReader(selectAll);
+        var listAsignatura = new List<Asignatura>();
+		foreach (DataRow item in tableResult.Rows)
+        {
+			listDocente.Add(new Asignatura
+			{
+				AsignaturaID = Convert.ToInt32(item[0]),
+				AsignaturaNombre = item[1].ToString(),
+				Nivel = Convert.ToInt32(item [2]),
+				Grado = item[3].ToString()
+				
+			});
+		}
+		
+		return listAsignatura;
+	}
+	
+	public int Update(Asignatura entity)
+    {
+        parameters = new List<SqlParameter>();
+        parameters.Add(new SqlParameter("@AsignaturaID", entity.AsignaturaID));
+        parameters.Add(new SqlParameter("@Nivel", entity.Nivel));
+        parameters.Add(new SqlParameter("@Grado", entity.Grado));
+
+        return ExecuteNonQuery(update);
+    }
+}
+```
