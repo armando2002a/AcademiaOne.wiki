@@ -169,3 +169,14 @@ public class ProductsModel
         }
     }
 ```
+
+Consultas para los metodos
+
+```sql 
+INSERT INTO Docente (Nombre, Edad, Celular, Correo, Direccion, Cedula)
+                    VALUES (@Nombre, @Edad, @Celular, @Correo, @Direccion, @Cedula);
+
+UPDATE Docente
+                        SET Nombre = @Nombre, Edad = @Edad, Celular = @Celular, Correo = @Correo, Direccion = @Direccion, Cedula = @Cedula
+                        WHERE DocenteID = @DocenteID;
+```
