@@ -3,7 +3,7 @@
 ```csharp 
 public class DocenteConexion : Conexion, IDocenteServices
 {
-	private string selectAll;
+    private string selectAll;
     private string insert;
     private string update;
 	
@@ -54,9 +54,9 @@ public class DocenteConexion : Conexion, IDocenteServices
         parameters.Add(new SqlParameter("@DocenteID", entity.DocenteID));
         parameters.Add(new SqlParameter("@Nombre", entity.Nombre));
         parameters.Add(new SqlParameter("@Edad", entity.Edad));
-		parameters.Add(new SqlParameter("@Celular", entity.Celular));
+	parameters.Add(new SqlParameter("@Celular", entity.Celular));
         parameters.Add(new SqlParameter("@Correo", entity.Correo));
-		parameters.Add(new SqlParameter("@Direccion", entity.Direccion));
+	parameters.Add(new SqlParameter("@Direccion", entity.Direccion));
         parameters.Add(new SqlParameter("@Cedula", entity.Cedula));
 
         return ExecuteNonQuery(update);
@@ -81,10 +81,10 @@ public class AsignaturaConexion : Conexion, IAsignaturaServices
 	
 	public int Add(Asignatura entity)
 	{
-		parameters = new List<SqlParameter>();
+	parameters = new List<SqlParameter>();
         parameters.Add(new SqlParameter("@AsignaturaNombre", entity.Nombre));
         parameters.Add(new SqlParameter("@Nivel", entity.Nivel));
-		parameters.Add(new SqlParameter("@Grado", entity.Grado));
+	parameters.Add(new SqlParameter("@Grado", entity.Grado));
 
         return ExecuteNonQuery(insert);
 	}
@@ -125,7 +125,7 @@ public class AsignaturaConexion : Conexion, IAsignaturaServices
 ```csharp
 public class MatriculaConexion : Conexion, IMatriculaServices
 {
-	private string selectAll;
+    private string selectAll;
     private string insert;
     private string update;
 	
