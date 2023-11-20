@@ -16,12 +16,12 @@ public class DocenteConexion : Conexion, IDocenteServices
 	
 	public int Add(Docente entity)
 	{
-		parameters = new List<SqlParameter>();
+	parameters = new List<SqlParameter>();
         parameters.Add(new SqlParameter("@Nombre", entity.Nombre));
         parameters.Add(new SqlParameter("@Edad", entity.Edad));
-		parameters.Add(new SqlParameter("@Celular", entity.Celular));
+	parameters.Add(new SqlParameter("@Celular", entity.Celular));
         parameters.Add(new SqlParameter("@Correo", entity.Correo));
-		parameters.Add(new SqlParameter("@Direccion", entity.Direccion));
+	parameters.Add(new SqlParameter("@Direccion", entity.Direccion));
         parameters.Add(new SqlParameter("@Cedula", entity.Cedula));
 
         return ExecuteNonQuery(insert);
@@ -137,7 +137,7 @@ public class MatriculaConexion : Conexion, IMatriculaServices
 	
 	public int Add(Matricula entity)
 	{
-		parameters = new List<SqlParameter>();
+	parameters = new List<SqlParameter>();
         parameters.Add(new SqlParameter("@HorarioID", entity.HorarioID));
         parameters.Add(new SqlParameter("@FechaMatricula", entity.FechaMatricula));
 
@@ -146,7 +146,7 @@ public class MatriculaConexion : Conexion, IMatriculaServices
 	
 	public IEnumerable<Matricula> GetAll()
     {
-		var tableResult = ExecuteReader(selectAll);
+	var tableResult = ExecuteReader(selectAll);
         var listMatricula = new List<Matricula>();
 		foreach (DataRow item in tableResult.Rows)
         {
